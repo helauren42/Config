@@ -1,17 +1,25 @@
 [opener]
 edit = [
-    { run = 'nvim "$@"', block = true, desc = "nvim" },
+    { run = 'nvim %s', block = true, desc = "nvim" },
 ]
 open = [
     { run = 'nemo "$1"', desc = "Open", for = "linux" },
 ]
 play = [
-    { run = 'mpv --force-window "$@"', orphan = true, for = "unix" },
+    { run = 'mpv --hwdec=auto --force-window %s', orphan = true, for = "unix" },
+]
+okular = [
+    { run = 'okular %s', block = true, for = "unix" },
+]
+book = [
+    { run = 'foliate %s', block = true, for = "unix" },
 ]
 
 [open]
-# Directory rule — added at the very beginning
 prepend_rules = [
+    { mime = "application/pdf", use = ["okular"] },
+    { mime = "application/epub+zip", use = ["book"] },
+    { mime = "application/java-archive", use = ["book"] },
     { mime = "inode/directory", use = ["edit"] },
 ]
 

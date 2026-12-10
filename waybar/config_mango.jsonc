@@ -127,17 +127,17 @@
       "icon-size": 21,
       "spacing": 10
     },
-    "network": {
-      "interval": 2,
-      "format-wifi": "{essid} ({signalStrength}%)\uf1eb",
-      "format-ethernet": "󰈀 {ifname}",
-      "format-linked": "\uf059 No IP ({ifname})",
-      "format-disconnected": "\uf071 Disconnected",
-      // "tooltip-format": "{ifname} {ipaddr}/{cidr} via {gwaddr}",
-      "tooltip-format": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
-      // "format-alt": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}"
-"on-click": "sh -c nmgui"
-    },
+//     "network": {
+//       "interval": 2,
+//       "format-wifi": "{essid} ({signalStrength}%)\uf1eb",
+//       "format-ethernet": "󰈀 {ifname}",
+//       "format-linked": "\uf059 No IP ({ifname})",
+//       "format-disconnected": "\uf071 Disconnected",
+//       // "tooltip-format": "{ifname} {ipaddr}/{cidr} via {gwaddr}",
+//       "tooltip-format": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}",
+//       // "format-alt": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}"
+// "on-click": "sh -c nmgui"
+//     },
     "clock": {
       "format": "{:%H:%M} ",
       "format-alt": "{:%A, %b %d} ",

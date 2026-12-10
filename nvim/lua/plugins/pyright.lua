@@ -8,6 +8,9 @@ return {
             pythonPath = vim.fn.expand("~/.MyShellEnv/pyvenv/venv/bin/python"),
           },
         },
+        -- This helps with Django projects
+        disableLanguageServices = false,
+        disableOrganizeImports = false,
       },
     },
   },
