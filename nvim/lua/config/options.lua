@@ -51,3 +51,7 @@ vim.wo.signcolumn = "yes" -- Keep signcolumn on by default (default: 'auto')
 vim.o.writebackup = false -- If a file is being edited by another program (or was written to file while editing with another program), it is not allowed to be edited (default: true)
 vim.o.completeopt = "fuzzy,menuone,noselect,noinsert,preview" -- Set completeopt to have a better completion experience (default: 'menu,preview')
 -- consider trying popup instead of popup
+
+-- per-project .nvim.lua / .exrc, restricted
+vim.opt.exrc = true
+vim.opt.secure = true

@@ -4,15 +4,8 @@
 
 local opts = { noremap = true, silent = true }
 
-vim.api.nvim_set_keymap("n", "<F5>", "@d", { noremap = true, silent = false })
-vim.cmd([[let @d = "o<div>\ei className=\"\"\ei"]])
-vim.api.nvim_set_keymap("n", "<F5>", "@i", { noremap = true, silent = false })
-vim.cmd([[let @i = "o<div>\ei id=\"\"\ei"]])
-
-vim.keymap.set("n", "<C-q>", "<cmd> q <CR>", opts)
-
 -- quit file
--- vim.keymap.set("n", "<C-q>", "<cmd> q <CR>", opts)
+vim.keymap.set("n", "<C-q>", "<cmd> q <CR>", opts)
 
 ------------ enhance default keys ------------
 
@@ -60,12 +53,6 @@ vim.keymap.set("n", "[{", ":normal vil{<CR>", opts)
 vim.keymap.set("v", "]{", "<Esc>:normal vin{<CR>", opts)
 vim.keymap.set("v", "[{", "<Esc>:normal vil{<CR>", opts)
 
--- Square brackets ([)
-vim.keymap.set("n", "]()[", ":normal vin[<CR>", opts)
-vim.keymap.set("n", "[()[", ":normal vil[<CR>", opts)
-vim.keymap.set("v", "]()[", "<Esc>:normal vin[<CR>", opts)
-vim.keymap.set("v", "[()[", "<Esc>:normal vil[<CR>", opts)
-
 -- Single quotes (')
 vim.keymap.set("n", "]'", ":normal vin'<CR>", opts)
 vim.keymap.set("n", "['", ":normal vil'<CR>", opts)
@@ -93,7 +80,7 @@ vim.keymap.set("v", "[`", "<Esc>:normal vil`<CR>", opts)
 ------- Languages ----------
 --- React
 
-vim.api.nvim_set_keymap("n", "<F5>", "@c", { noremap = true, silent = false })
+-- @c = <div className="">, @i = <div id="">; F5 runs @i
 vim.cmd([[let @c = "o<div>\ei className=\"\"\ei"]])
-vim.api.nvim_set_keymap("n", "<F5>", "@i", { noremap = true, silent = false })
 vim.cmd([[let @i = "o<div>\ei id=\"\"\ei"]])
+vim.keymap.set("n", "<F5>", "@i", { noremap = true })
