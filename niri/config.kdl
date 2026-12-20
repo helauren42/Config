@@ -422,7 +422,7 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Super+D hotkey-overlay-title="Run an Application: rofi" { spawn "rofi" "-show" "drun" "-theme" "/home/henri/.config/rofi/launcher.rasi"; }
-    Super+B hotkey-overlay-title="Run an Application: fuzzel" { spawn "firefox"; }
+    Super+B hotkey-overlay-title="Run an Application: firefox" { spawn "firefox"; }
     Super+W hotkey-overlay-title="Choose a Wallpaper" { spawn "/home/henri/.local/bin/wallpaper"; }
     Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "/home/henri/.config/niri/scripts/lock"; }
 
