@@ -1,6 +1,6 @@
 /* Colors */
-@define-color bg-primary rgba(41, 44, 60, 0.5);
-@define-color primary #bd93f9;
-@define-color accent #b4befe;
-@define-color error #f38ba8;
-@define-color info #89b4fa;
+@define-color bg-primary rgba(20, 20, 40, 0.6);
+@define-color primary rgba(189, 147, 249, 1.0);
+@define-color accent rgba(180, 190, 254, 1.0);
+@define-color error rgba(243, 139, 168, 1.0);
+@define-color info rgba(137, 180, 250, 1.0);

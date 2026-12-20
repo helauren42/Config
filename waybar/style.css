@@ -1,173 +1,149 @@
 @import "colors.css";
 
+/* Override the purple from colors.css (style_mango.css may still use it) */
+@define-color primary #e3cf9f; /* light gold */
+@define-color accent #f3e6c4;  /* paler gold, hover */
+@define-color text #d4d4d2;    /* warm grey */
+@define-color dim rgba(212, 212, 210, 0.4);
+@define-color panel rgba(28, 28, 27, 0.95);
+
 * {
   border: none;
-  border-radius: 10;
-  font-family: "JetbrainsMono Nerd Font";
-  font-size: 15px;
-  min-height: 5px;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  min-height: 0;
 }
 
-window #waybar {
-  background: transparent;
+/* Must be "window#waybar", no space: #waybar IS the window. */
+window#waybar {
+  background: @bg-primary;
+  border-bottom: 1px solid @primary;
+  color: @text;
 }
 
-/* Common widget styling */
-#network,
-#cava,
-#battery,
-#backlight,
-#language,
-#pulseaudio,
+/* Bare text floats on the wallpaper; the shadow keeps it readable. */
+#custom-launcher,
+#window,
 #clock,
-#disk,
-#privacy,
-#idle_inhibitor,
-#memory,
-#cpu,
 #tray,
-#tray menu {
-  margin-top: 5px;
-  margin-left: 8px;
-  padding-left: 10px;
-  padding-right: 10px;
-  margin-bottom: 0px;
-  border-radius: 10px;
-  transition: none;
-  background: @bg-primary;
-  color: @primary;
-  border-style: solid;
-  border-color: @primary;
-  transition: 0.3s;
-}
-
-#network:hover,
-#cava:hover,
-#battery:hover,
-#backlight:hover,
-#language:hover,
-#clock:hover,
-#disk:hover,
-#privacy:hover,
-#memory:hover,
-#cpu:hover,
-#tray:hover {
-  color: @bg-primary;
-  background: @primary;
-}
-
-#network.disconnected {
-  color: @error;
-  background: @bg-primary;
-  border-color: @error;
-}
-
-#network.disconnected:hover {
-  background: @error;
-  color: @bg-primary;
-}
-
-#pulseaudio:hover {
-  background: @error;
-  color: @bg-primary;
-}
-
-#pulseaudio.muted {
-  color: @error;
-  background: @bg-primary;
-  border-color: @error;
-}
-
-#pulseaudio.muted:hover {
-  color: @bg-primary;
-  background: @primary;
-}
-
-#idle_inhibitor.activated {
-  color: @info;
-  border-color: @info;
-}
-
-#idle_inhibitor.activated:hover {
-  background: @info;
-  color: @bg-primary;
-  border-color: @info;
-}
-
-#idle_inhibitor.deactivated:hover {
-  color: @bg-primary;
-  background: @primary;
+#pulseaudio,
+#backlight,
+#network,
+#battery,
+#custom-power {
+  background: transparent;
+  color: @text;
+  padding: 0 11px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  transition: color 0.2s ease;
 }
 
 #custom-launcher {
-  margin-top: 5px;
-  margin-left: 17px;
-  padding-left: 10px;
-  padding-right: 5px;
-  border-radius: 10px;
-  transition: none;
   color: @primary;
-  background: @bg-primary;
-  transition: 0.3s;
-  border-style: solid;
-  border-color: @primary;
-}
-
-#custom-launcher:hover {
-  background: @primary;
-  color: @bg-primary;
-}
-
-#custom-power,
-#custom-lock {
-  margin-top: 5px;
-  margin-left: 8px;
-  margin-right: 17px;
-  padding-left: 10px;
-  padding-right: 5px;
-  margin-bottom: 0px;
-  border-radius: 10px;
-  transition: none;
-  background: @bg-primary;
-  color: @primary;
-  border-style: solid;
-  border-color: @primary;
-  transition: 0.3s;
+  font-size: 20px;
+  padding-left: 18px;
 }
 
 #custom-power {
-  font-size: 22px;
-}
-
-#custom-lock:hover,
-#custom-power:hover {
-  background: @error;
-  color: @bg-primary;
-  border-color: @error;
-}
-
-#workspaces {
-  margin-top: 5px;
-  margin-left: 8px;
-  padding-right: 4px;
-  background: @bg-primary;
-  border-style: solid;
-  border-color: @primary;
   color: @primary;
-  transition: 0.3s;
+  font-size: 17px;
+  padding-right: 18px;
+}
+
+#clock {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#window {
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+/* Status modules in gold, like the launcher and power icons */
+#pulseaudio,
+#backlight,
+#network,
+#battery {
+  color: @primary;
+}
+
+#network {
+  font-size: 17px;
+}
+
+/* Workspaces: dots, with the active one stretched into a pill */
+#workspaces {
+  padding: 0 8px;
 }
 
 #workspaces button {
-  color: @primary;
-  transition: 0.3s;
+  min-width: 10px;
+  padding: 0;
+  margin: 14px 4px;
+  border-radius: 5px;
+  background: @text;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transition: all 0.25s ease;
 }
 
-#workspaces button:hover {
-  background: transparent;
-  color: transparent;
+#workspaces button label {
+  font-size: 1px;
+}
+
+#workspaces button.empty {
+  background: @dim;
 }
 
 #workspaces button.active {
+  min-width: 32px;
+  background: @primary;
+}
+
+#workspaces button:hover {
+  background: @accent;
+}
+
+#workspaces button.urgent {
+  background: @error;
+}
+
+/* Hover and states */
+#custom-launcher:hover,
+#clock:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#network:hover,
+#battery:hover {
   color: @accent;
-  transition: 0.3s;
+}
+
+#custom-power:hover,
+#pulseaudio.muted,
+#network.disconnected,
+#battery.critical {
+  color: @error;
+}
+
+#battery.warning {
+  color: #f9e2af;
+}
+
+#battery.charging {
+  color: #a6e3a1;
+}
+
+/* Popups keep a background so they stay legible */
+tooltip,
+#tray menu {
+  background: @panel;
+  border: 1px solid @primary;
+  border-radius: 10px;
+}
+
+tooltip label,
+#tray menu {
+  color: @text;
 }
