@@ -247,13 +247,13 @@ layout {
         // pixels and match the CSS box-shadow properties.
 
         // Softness controls the shadow blur radius.
-        softness 25
+        softness 15
 
         // Spread expands the shadow.
-        spread 4
+        spread 2
 
         // Offset moves the shadow relative to the window.
-        offset x=0 y=5
+        offset x=0 y=0
 
         // You can also change the shadow color and opacity.
     }
@@ -372,7 +372,7 @@ window-rule {
     match app-id="^Alacritty$"
     draw-border-with-background true
     focus-ring {
-        active-color "rgba(0, 0, 0, 0.5)"
+      width 1
     }
 }
 
@@ -385,10 +385,22 @@ layer-rule {
     }
 }
 
+// Blur whatever is behind rofi, with the colours boosted
+layer-rule {
+    match namespace="^rofi$"
+    geometry-corner-radius 14 // same as border-radius in the rofi themes
+    background-effect {
+        blur true
+        xray false      // blur the windows below, not just the wallpaper
+        noise 0.05
+        saturation 1.8  // 1 = normal colours
+    }
+}
+
 blur {
-    passes 3        // more = stronger blur
-    offset 1.0      // higher = wider blur
-    noise 0.2      // slight grain
+    passes 2        // more = stronger blur
+    offset 2.0      // higher = wider blur
+    noise 0.05      // slight grain
     saturation 1  // 1 = normal colours, 0 = grey
 }
 
@@ -409,10 +421,10 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Super+D hotkey-overlay-title="Run an Application: rofi" { spawn "rofi" "-show" "drun" "-theme" "/home/henri/.config/rofi/launcher.rasi"; }
     Super+B hotkey-overlay-title="Run an Application: fuzzel" { spawn "firefox"; }
     Super+W hotkey-overlay-title="Choose a Wallpaper" { spawn "/home/henri/.local/bin/wallpaper"; }
-    Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "/home/henri/.config/niri/scripts/lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -504,23 +516,23 @@ binds {
     // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
     // ...
 
-    Mod+Page_Down      { focus-workspace-down; }
-    Mod+Page_Up        { focus-workspace-up; }
-    Mod+U              { focus-workspace-down; }
-    Mod+I              { focus-workspace-up; }
-    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
-    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
-    Mod+Ctrl+U         { move-column-to-workspace-down; }
-    Mod+Ctrl+I         { move-column-to-workspace-up; }
+    Super+Down      { focus-workspace-down; }
+    Super+Up        { focus-workspace-up; }
+    Super+J              { focus-workspace-down; }
+    Super+K              { focus-workspace-up; }
+    Super+Ctrl+Down { move-column-to-workspace-down; }
+    Super+Ctrl+Up   { move-column-to-workspace-up; }
+    Super+Ctrl+J         { move-column-to-workspace-down; }
+    Super+Ctrl+K         { move-column-to-workspace-up; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
     // ...
 
-    Mod+Shift+Page_Down { move-workspace-down; }
-    Mod+Shift+Page_Up   { move-workspace-up; }
-    Mod+Shift+U         { move-workspace-down; }
-    Mod+Shift+I         { move-workspace-up; }
+    Super+Shift+Down { move-workspace-down; }
+    Super+Shift+Up   { move-workspace-up; }
+    Super+Shift+J         { move-workspace-down; }
+    Super+Shift+K         { move-workspace-up; }
 
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
