@@ -207,7 +207,7 @@ layout {
         // If you enable the border, you probably want to disable the focus ring.
         off
 
-        width 4
+        width 1
         active-color "#ffc87f"
         inactive-color "#505050"
 
@@ -362,6 +362,17 @@ window-rule {
     match app-id="^Alacritty$"
     background-effect {
         blur true
+    }
+}
+
+// Darken the background of the focused terminal: the focus ring is drawn
+// behind the window and shows through its transparency.
+window-rule {
+    match app-id="^kitty$"
+    match app-id="^Alacritty$"
+    draw-border-with-background true
+    focus-ring {
+        active-color "rgba(0, 0, 0, 0.5)"
     }
 }
 
@@ -629,8 +640,8 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+Backslash       { toggle-window-floating; }
+    Mod+Shift+Backslash { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,
