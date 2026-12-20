@@ -279,6 +279,11 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 
+// Default terminal, for the programs that look at $TERMINAL
+environment {
+    TERMINAL "kitty"
+}
+
 // Restore the last wallpaper picked with ~/.local/bin/wallpaper
 spawn-at-startup "/home/henri/.local/bin/wallpaper" "--restore"
 

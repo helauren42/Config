@@ -1,0 +1,4 @@
+configuration {
+  /* Otherwise rofi picks from a built-in list where alacritty comes first */
+  terminal: "kitty";
+}
