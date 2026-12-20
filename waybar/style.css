@@ -110,6 +110,34 @@ window#waybar {
   background: @error;
 }
 
+/* App logos of the current workspace: undo the pill styling above */
+#workspaces.apps button,
+#workspaces.apps button.active,
+#workspaces.apps button.urgent,
+#workspaces.apps button:hover {
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#workspaces.apps button .niri-taskbar-btn {
+  margin: 4px 1px;
+  padding: 0 5px;
+  border-radius: 6px;
+  opacity: 0.6;
+}
+
+#workspaces.apps button .niri-taskbar-btn:hover {
+  background: @dim;
+  opacity: 1;
+}
+
+#workspaces.apps button .niri-taskbar-btn.focused {
+  box-shadow: inset 0 -2px @primary;
+  opacity: 1;
+}
+
 /* Hover and states */
 #custom-launcher:hover,
 #clock:hover,
