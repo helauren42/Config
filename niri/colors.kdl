@@ -1,0 +1,18 @@
+// All niri colours live here. Included at the end of config.kdl,
+// so these override the colours set there. Matches the waybar palette.
+layout {
+    // Ring around the focused window
+    focus-ring {
+        active-color "rgba(227, 207, 159, 0.0)"
+        inactive-color "rgba(80, 80, 80, 0.0)"
+    }
+
+    border {
+        active-color "rgba(227, 207, 159, 0.0)"
+        inactive-color "rgba(80, 80, 80, 0.0)"
+    }
+    shadow {
+      color "rgba(227, 207, 159, 1.0)"
+      inactive-color "rgba(0, 0, 0, 0.0)"
+    }
+}
