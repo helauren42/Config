@@ -1,0 +1,43 @@
+#!/bin/bash
+# Lock the screen. The clock, screenshot and blur need swaylock-effects (AUR);
+# with stock swaylock those options are left out so locking still works.
+
+args=(
+  --daemonize
+  --ignore-empty-password
+  --font "JetBrainsMono Nerd Font"
+  --indicator-radius 150
+  --key-hl-color af93b6ff
+  --ring-color af93b6ff
+  --text-color cdcecfef
+  --inside-color 1e1e2eec
+  --inside-clear-color 313244f2
+  --ring-clear-color af93b6ff
+  --text-clear-color cdcecfef
+  --inside-ver-color 313244f2
+  --ring-ver-color af93b6ff
+  --text-ver-color cdcecfef
+  --bs-hl-color 313244ff
+  --inside-wrong-color f38ba8ff
+  --ring-wrong-color f38ba8ff
+  --text-wrong-color cdcecfff
+  --line-color 45475a
+  --separator-color 45475a
+)
+
+if swaylock --help 2>&1 | grep -q -- '--screenshots'; then
+  args+=(
+    --clock
+    --screenshots
+    --indicator
+    --effect-scale 0.4
+    --effect-vignette 0.2:0.5
+    --effect-blur 4x2
+    --datestr "%A, %b %d"
+    --timestr "%k:%M"
+  )
+else
+  args+=(--color 1e1e2e)
+fi
+
+exec swaylock "${args[@]}"
