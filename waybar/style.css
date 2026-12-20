@@ -53,6 +53,7 @@ window#waybar {
 }
 
 #clock {
+  color: @primary;
   font-size: 16px;
   font-weight: bold;
 }
