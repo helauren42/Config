@@ -4,7 +4,7 @@
     "height": 38,
     "spacing": 0,
 
-    "modules-left": ["custom/launcher", "niri/workspaces", "niri/workspaces#apps", "niri/window"],
+    "modules-left": ["custom/launcher", "niri/workspaces", "cffi/apps", "niri/window"],
     "modules-center": ["clock"],
     "modules-right": ["tray", "pulseaudio", "backlight", "network", "battery", "custom/power"],
 
@@ -20,14 +20,13 @@
         "format": ""
     },
     // Logos of the apps open on the current workspace. Click one to focus it.
-    "niri/workspaces#apps": {
-        "format": "",
-        "current-only": true,
-        "hide-empty": true,
-        "workspace-taskbar": {
-            "enable": true,
-            "icon-size": 20
-        }
+    // Terminals show the program running inside (nvim, claude...). To give a
+    // program a logo, add icons/<process name>.svg or .png.
+    // Build it with: make -C ~/.config/waybar/cffi/apps
+    // (module_path must be absolute, waybar does not expand ~)
+    "cffi/apps": {
+        "module_path": "/home/henri/.config/waybar/cffi/apps/apps.so",
+        "icon-size": 20
     },
     "niri/window": {
         "format": "{title}",
