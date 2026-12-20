@@ -706,7 +706,7 @@ binds {
 
   // SCRIPTS
   // toggle-waybar="toggle waybar"
-  Mod+Shift+B { spawn "pkill" "-USR2" "-x" "waybar"; }
+  Mod+Shift+B { spawn "pkill" "-USR1" "-x" "waybar"; }
 }
 
 
