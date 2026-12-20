@@ -282,6 +282,9 @@ spawn-at-startup "waybar"
 // Restore the last wallpaper picked with ~/.local/bin/wallpaper
 spawn-at-startup "/home/henri/.local/bin/wallpaper" "--restore"
 
+// Record clipboard history for clipse (Super+C).
+spawn-at-startup "clipse" "-listen"
+
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
@@ -339,6 +342,14 @@ window-rule {
     open-floating true
 }
 
+// Open the clipse clipboard manager (kitty with a custom app-id) as floating.
+window-rule {
+    match app-id="^clipse$"
+    open-floating true
+    default-column-width { fixed 700; }
+    default-window-height { fixed 600; }
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
@@ -359,6 +370,7 @@ window-rule {
 
 window-rule {
     match app-id="^kitty$"
+    match app-id="^clipse$"
     match app-id="^Alacritty$"
     background-effect {
         blur true
@@ -369,6 +381,7 @@ window-rule {
 // behind the window and shows through its transparency.
 window-rule {
     match app-id="^kitty$"
+    match app-id="^clipse$"
     match app-id="^Alacritty$"
     draw-border-with-background true
     focus-ring {
@@ -422,7 +435,8 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Super+D hotkey-overlay-title="Run an Application: rofi" { spawn "rofi" "-show" "drun" "-theme" "/home/henri/.config/rofi/launcher.rasi"; }
-    Super+B hotkey-overlay-title="Run an Application: firefox" { spawn "firefox"; }
+    Super+B hotkey-overlay-title="Run firefox" { spawn "firefox"; }
+    Super+C hotkey-overlay-title="Run clipse" { spawn "kitty" "--class" "clipse" "-e" "clipse"; }
     Super+W hotkey-overlay-title="Choose a Wallpaper" { spawn "/home/henri/.local/bin/wallpaper"; }
     Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "/home/henri/.config/niri/scripts/lock"; }
 
