@@ -1,5 +1,5 @@
 /* Colors */
-@define-color bg-primary rgba(20, 20, 40, 0.6);
+@define-color bg-primary rgba(20, 20, 40, 0.85);
 @define-color primary rgba(189, 147, 249, 1.0);
 @define-color accent rgba(180, 190, 254, 1.0);
 @define-color error rgba(243, 139, 168, 1.0);
