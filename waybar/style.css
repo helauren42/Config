@@ -1,11 +1,6 @@
+/* Colours come from the desktop theme (~/.config/themes): bg-primary, panel,
+   primary (gold), accent (hover), text, dim, error, warning, success, info */
 @import "colors.css";
-
-/* Override the purple from colors.css (style_mango.css may still use it) */
-@define-color primary #e3cf9f; /* light gold */
-@define-color accent #f3e6c4;  /* paler gold, hover */
-@define-color text #d4d4d2;    /* warm grey */
-@define-color dim rgba(212, 212, 210, 0.4);
-@define-color panel rgba(28, 28, 27, 0.95);
 
 * {
   border: none;
@@ -157,11 +152,11 @@ window#waybar {
 }
 
 #battery.warning {
-  color: #f9e2af;
+  color: @warning;
 }
 
 #battery.charging {
-  color: #a6e3a1;
+  color: @success;
 }
 
 /* Popups keep a background so they stay legible */

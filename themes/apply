@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Render the desktop's colour files from a theme and reload the apps.
+
+  apply             re-apply the current theme (themes/current)
+  apply NAME        apply themes/NAME/theme.toml
+  apply --list      list the themes
+
+Templates live in themes/templates. In them:
+  {{name}}            #rrggbb      (name from [colors] or [terminal])
+  {{name|hex}}        rrggbb
+  {{name|rgb}}        r, g, b
+  {{name|rgba:A}}     rgba(r, g, b, A)
+  {{name|alpha:A}}    #rrggbbaa
+  {{name|hexa:A}}     rrggbbaa
+  {{alpha|A}}         the opacity A alone, e.g. 0.85
+  {{theme}}           the theme's name
+A is a number or a key of [alpha].
+"""
+import os
+import re
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+CONFIG = Path.home() / ".config"
+THEMES = CONFIG / "themes"
+TEMPLATES = THEMES / "templates"
+CURRENT = THEMES / "current"
+
+# template file -> generated file
+TARGETS = {
+    "kitty.conf": CONFIG / "kitty/theme.conf",
+    "waybar.css": CONFIG / "waybar/colors.css",
+    "niri.kdl": CONFIG / "niri/colors.kdl",
+    "rofi.rasi": CONFIG / "rofi/colors.rasi",
+    "mako": CONFIG / "mako/config",
+    "clipse.json": CONFIG / "clipse/custom_theme.json",
+    "nvim.lua": CONFIG / "nvim/lua/config/palette.lua",
+    "colors.sh": THEMES / "colors.sh",
+}
+
+TOKEN = re.compile(r"\{\{\s*([\w]+)\s*(?:\|\s*(\w+)\s*(?::\s*([\w.]+))?)?\s*\}\}")
+
+
+def load(name):
+    path = THEMES / name / "theme.toml"
+    if not path.is_file():
+        sys.exit(f"no theme '{name}' ({path})")
+    with path.open("rb") as f:
+        theme = tomllib.load(f)
+    colors = {**theme.get("terminal", {}), **theme.get("colors", {})}
+    for key, value in colors.items():
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+            sys.exit(f"{path}: {key} = {value!r} is not #rrggbb")
+    return theme, {k: v.lower() for k, v in colors.items()}
+
+
+def render(text, name, theme, colors, source):
+    alphas = theme.get("alpha", {})
+
+    def alpha(arg):
+        try:
+            a = float(alphas[arg]) if arg in alphas else float(arg)
+        except (TypeError, ValueError):
+            sys.exit(f"{source}: unknown alpha {arg!r}")
+        return a
+
+    def sub(m):
+        key, fmt, arg = m.groups()
+        if key == "theme":
+            return name
+        if key == "alpha":
+            return f"{alpha(fmt):g}"
+        if key not in colors:
+            sys.exit(f"{source}: unknown colour {key!r}")
+        hexv = colors[key][1:]
+        r, g, b = (int(hexv[i:i + 2], 16) for i in (0, 2, 4))
+        if fmt is None:
+            return "#" + hexv
+        if fmt == "hex":
+            return hexv
+        if fmt == "rgb":
+            return f"{r}, {g}, {b}"
+        if fmt == "rgba":
+            return f"rgba({r}, {g}, {b}, {alpha(arg):g})"
+        if fmt in ("alpha", "hexa"):
+            aa = f"{round(alpha(arg) * 255):02x}"
+            return ("#" if fmt == "alpha" else "") + hexv + aa
+        sys.exit(f"{source}: unknown format {fmt!r}")
+
+    return TOKEN.sub(sub, text)
+
+
+def run(*cmd):
+    try:
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except FileNotFoundError:
+        pass
+
+
+def reload(theme):
+    run("pkill", "-USR1", "-x", "kitty")     # kitty re-reads kitty.conf
+    run("pkill", "-USR2", "-x", "waybar")    # waybar reloads its style
+    run("makoctl", "reload")
+    run("niri", "msg", "action", "load-config-file")
+    wallpaper = theme.get("wallpaper")
+    if wallpaper:
+        img = Path(os.path.expanduser(wallpaper))
+        if img.is_file():
+            run(str(Path.home() / ".local/bin/wallpaper"), str(img))
+        else:
+            print(f"wallpaper not found: {img}", file=sys.stderr)
+
+
+def main():
+    args = sys.argv[1:]
+    if args and args[0] in ("-l", "--list"):
+        for d in sorted(THEMES.iterdir()):
+            if (d / "theme.toml").is_file():
+                print(d.name)
+        return
+    if args:
+        name = args[0]
+    elif CURRENT.is_file():
+        name = CURRENT.read_text().strip()
+    else:
+        sys.exit("usage: apply NAME (no current theme yet)")
+
+    theme, colors = load(name)
+    # Render everything first, so a bad template leaves no file half-written
+    out = {}
+    for tpl, target in TARGETS.items():
+        src = TEMPLATES / tpl
+        out[target] = render(src.read_text(), name, theme, colors, src)
+    for target, text in out.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_name(target.name + ".tmp")
+        tmp.write_text(text)
+        if os.access(target, os.X_OK):
+            tmp.chmod(0o755)
+        tmp.replace(target)
+    CURRENT.write_text(name + "\n")
+    reload(theme)
+    print(f"applied {name}")
+
+
+if __name__ == "__main__":
+    main()
