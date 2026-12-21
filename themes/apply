@@ -14,8 +14,10 @@ Templates live in themes/templates. In them:
   {{name|hexa:A}}     rrggbbaa
   {{alpha|A}}         the opacity A alone, e.g. 0.85
   {{theme}}           the theme's name
+  {{key}}             a top-level text value, e.g. nvim_colorscheme
 A is a number or a key of [alpha].
 """
+import json
 import os
 import re
 import subprocess
@@ -34,6 +36,8 @@ TARGETS = {
     "waybar.css": CONFIG / "waybar/colors.css",
     "niri.kdl": CONFIG / "niri/colors.kdl",
     "rofi.rasi": CONFIG / "rofi/colors.rasi",
+    "fuzzel.ini": CONFIG / "fuzzel/colors.ini",
+    "yazi.toml": CONFIG / "yazi/theme.toml",
     "mako": CONFIG / "mako/config",
     "clipse.json": CONFIG / "clipse/custom_theme.json",
     "nvim.lua": CONFIG / "nvim/lua/config/palette.lua",
@@ -72,6 +76,8 @@ def render(text, name, theme, colors, source):
             return name
         if key == "alpha":
             return f"{alpha(fmt):g}"
+        if fmt is None and isinstance(theme.get(key), str):
+            return theme[key]
         if key not in colors:
             sys.exit(f"{source}: unknown colour {key!r}")
         hexv = colors[key][1:]
@@ -99,7 +105,40 @@ def run(*cmd):
         pass
 
 
+def set_claude_theme(value):
+    """Set "theme" in ~/.claude/settings.json, keeping everything else."""
+    path = Path.home() / ".claude/settings.json"
+    try:
+        settings = json.loads(path.read_text()) if path.is_file() else {}
+    except json.JSONDecodeError:
+        print(f"{path} is not valid JSON, Claude Code theme left alone", file=sys.stderr)
+        return
+    if settings.get("theme") == value:
+        return
+    settings["theme"] = value
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(settings, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def reload_nvim():
+    """Switch every running nvim to the new palette, through its socket."""
+    runtime = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
+    for sock in runtime.glob("nvim.*.0"):
+        try:
+            subprocess.run(
+                ["nvim", "--server", str(sock), "--remote-expr",
+                 'luaeval("_G.DesktopThemeReload and _G.DesktopThemeReload() or \'\'")'],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3)
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            pass
+
+
 def reload(theme):
+    if theme.get("claude_theme"):
+        set_claude_theme(theme["claude_theme"])
+    reload_nvim()
     run("pkill", "-USR1", "-x", "kitty")     # kitty re-reads kitty.conf
     run("pkill", "-USR2", "-x", "waybar")    # waybar reloads its style
     run("makoctl", "reload")

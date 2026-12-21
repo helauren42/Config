@@ -3,6 +3,7 @@
 -- Used by lua/plugins/colorscheme.lua.
 return {
   theme = "{{theme}}",
+  colorscheme = "{{nvim_colorscheme}}",
   bg = "{{bg}}",
   surface = "{{surface}}",
   overlay = "{{overlay}}",

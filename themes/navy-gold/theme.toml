@@ -2,8 +2,15 @@
 # Every colour used by the desktop comes from here. Apply with:
 #   ~/.config/themes/apply navy-gold
 
+# Installed nvim colorscheme (see nvim/lua/plugins/colorscheme.lua)
+nvim_colorscheme = "tokyonight"
+
 # Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
 wallpaper = "~/Pictures/wallpapers/anime/sushi.jpg"
+
+# Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
+# draw with the terminal colours above, so they follow the theme)
+claude_theme = "dark"
 
 [colors]
 bg        = "#141428"  # navy: terminal, bar, launcher, notifications
@@ -18,6 +25,7 @@ warning   = "#f9e2af"
 success   = "#a6e3a1"
 info      = "#89b4fa"
 term_fg   = "#cdd6f4"  # terminal text (slightly cooler than fg)
+shadow    = "#000000"  # behind bar text and workspace dots
 
 # The 16 terminal colours (Catppuccin Mocha)
 [terminal]
@@ -48,3 +56,5 @@ ring   = 0.5   # niri focus ring drawn behind the focused terminal
 faint  = 0.08  # launcher search box
 soft   = 0.15  # hover / selected backgrounds
 dim    = 0.4   # empty workspaces, placeholders
+shadow = 0.9
+shadow_soft = 0.6

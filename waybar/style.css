@@ -31,7 +31,7 @@ window#waybar {
   background: transparent;
   color: @text;
   padding: 0 11px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 3px @shadow;
   transition: color 0.2s ease;
 }
 
@@ -81,7 +81,7 @@ window#waybar {
   margin: 14px 4px;
   border-radius: 5px;
   background: @text;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 3px @shadow-soft;
   transition: all 0.25s ease;
 }
 
