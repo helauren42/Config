@@ -1,0 +1,62 @@
+# Paper: old beige-salmon paper, oxblood ink text, rust-red accents.
+#   ~/.config/themes/apply paper
+
+# Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
+wallpaper = "~/Pictures/wallpapers/anime/light/cherry-blossom.png"
+
+# Light or dark (nvim's background)
+mode = "light"
+
+# nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one
+nvim_colorscheme = "paper"
+
+# Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
+# draw with the terminal colours above, so they follow the theme)
+claude_theme = "light-ansi"
+
+[colors]
+bg        = "#eedac2"  # paper: terminal, bar, launcher, notifications
+surface   = "#e5ccb0"  # raised panels: tooltips, menus, wallpaper picker, lock
+overlay   = "#d3b597"  # selection, lines, muted borders
+fg        = "#6b1f22"  # oxblood ink text
+subtle    = "#9a5a50"  # inactive text and tabs
+accent    = "#a0472c"  # rust: borders, active items, highlights
+accent2   = "#7d3420"  # darker rust: hover
+urgent    = "#b3262e"
+warning   = "#a8741a"
+success   = "#5f6f2e"
+info      = "#8c3b30"
+term_fg   = "#6b1f22"
+shadow    = "#eedac2"  # light halo behind bar text, so it reads on any wallpaper
+
+# Terminal colours for old paper: warm, earthy hues (no blue: 4/12 are brick red)
+[terminal]
+color0  = "#6b1f22"
+color8  = "#9a5a50"
+color1  = "#a33a2a"
+color9  = "#b8503a"
+color2  = "#5f6f2e"
+color10 = "#77873c"
+color3  = "#a8741a"
+color11 = "#b8862a"
+color4  = "#8c3b30"
+color12 = "#a85042"
+color5  = "#8a4a5e"
+color13 = "#a05e72"
+color6  = "#5a7560"
+color14 = "#6e8a72"
+color7  = "#d3b597"
+color15 = "#e5ccb0"
+
+# Light surfaces need to be more opaque than dark ones to keep text legible
+[alpha]
+window = 0.9
+popup  = 0.88
+notify = 0.9
+panel  = 0.97
+ring   = 0.5
+faint  = 0.08
+soft   = 0.15
+dim    = 0.4
+shadow = 0.8
+shadow_soft = 0.3

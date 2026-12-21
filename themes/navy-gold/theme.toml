@@ -1,0 +1,63 @@
+# Navy & gold: kitty's navy background, gold accents, warm grey text.
+# Every colour used by the desktop comes from here. Apply with:
+#   ~/.config/themes/apply navy-gold
+
+# Light or dark (nvim's background)
+mode = "dark"
+
+# nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one
+nvim_colorscheme = "navy-gold"
+
+# Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
+wallpaper = "~/Pictures/wallpapers/anime/sushi.jpg"
+
+# Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
+# draw with the terminal colours above, so they follow the theme)
+claude_theme = "dark"
+
+[colors]
+bg        = "#141428"  # navy: terminal, bar, launcher, notifications
+surface   = "#1a1a33"  # raised panels: tooltips, menus, wallpaper picker, lock
+overlay   = "#45475a"  # selection, lines, muted borders
+fg        = "#d4d4d2"  # warm grey text
+subtle    = "#6c7086"  # inactive text and tabs
+accent    = "#e3cf9f"  # gold: borders, active items, highlights
+accent2   = "#f3e6c4"  # paler gold: hover
+urgent    = "#f38ba8"  # errors, critical, urgent workspace
+warning   = "#f9e2af"
+success   = "#a6e3a1"
+info      = "#89b4fa"
+term_fg   = "#cdd6f4"  # terminal text (slightly cooler than fg)
+shadow    = "#000000"  # behind bar text and workspace dots
+
+# The 16 terminal colours (Catppuccin Mocha)
+[terminal]
+color0  = "#45475a"
+color8  = "#585b70"
+color1  = "#f38ba8"
+color9  = "#f38ba8"
+color2  = "#a6e3a1"
+color10 = "#a6e3a1"
+color3  = "#f9e2af"
+color11 = "#f9e2af"
+color4  = "#89b4fa"
+color12 = "#89b4fa"
+color5  = "#f5c2e7"
+color13 = "#f5c2e7"
+color6  = "#94e2d5"
+color14 = "#94e2d5"
+color7  = "#bac2de"
+color15 = "#a6adc8"
+
+# Opacities, used as {{colour|alpha:name}} in the templates
+[alpha]
+window = 0.85  # kitty and waybar
+popup  = 0.65  # rofi launcher (blurred by niri)
+notify = 0.4   # mako (blurred by niri)
+panel  = 0.95  # tooltips, menus, wallpaper picker
+ring   = 0.5   # niri focus ring drawn behind the focused terminal
+faint  = 0.08  # launcher search box
+soft   = 0.15  # hover / selected backgrounds
+dim    = 0.4   # empty workspaces, placeholders
+shadow = 0.9
+shadow_soft = 0.6

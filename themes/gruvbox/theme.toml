@@ -1,0 +1,59 @@
+# Gruvbox: warm dark brown-grey, orange accents, cream text.
+#   ~/.config/themes/apply gruvbox
+
+wallpaper = "~/Pictures/wallpapers/minimalistic/great-wave-of-kanagawa-gruvbox.png"
+
+# Light or dark (nvim's background)
+mode = "dark"
+
+# nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one
+nvim_colorscheme = "gruvbox"
+
+# Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
+# draw with the terminal colours above, so they follow the theme)
+claude_theme = "dark-ansi"
+
+[colors]
+bg        = "#282828"  # terminal, bar, launcher, notifications
+surface   = "#32302f"  # raised panels: tooltips, menus, wallpaper picker, lock
+overlay   = "#504945"  # selection, lines, muted borders
+fg        = "#ebdbb2"  # cream text
+subtle    = "#928374"  # inactive text and tabs
+accent    = "#fe8019"  # orange: borders, active items, highlights
+accent2   = "#fabd2f"  # yellow: hover
+urgent    = "#fb4934"
+warning   = "#fabd2f"
+success   = "#b8bb26"
+info      = "#83a598"
+term_fg   = "#ebdbb2"
+shadow    = "#000000"  # behind bar text and workspace dots
+
+[terminal]
+color0  = "#282828"
+color8  = "#928374"
+color1  = "#cc241d"
+color9  = "#fb4934"
+color2  = "#98971a"
+color10 = "#b8bb26"
+color3  = "#d79921"
+color11 = "#fabd2f"
+color4  = "#458588"
+color12 = "#83a598"
+color5  = "#b16286"
+color13 = "#d3869b"
+color6  = "#689d6a"
+color14 = "#8ec07c"
+color7  = "#a89984"
+color15 = "#ebdbb2"
+
+[alpha]
+window = 0.88
+popup  = 0.7
+notify = 0.6
+panel  = 0.95
+ring   = 0.5
+faint  = 0.08
+soft   = 0.15
+dim    = 0.4
+shadow = 0.9
+shadow_soft = 0.6

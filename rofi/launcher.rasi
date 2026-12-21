@@ -1,22 +1,20 @@
-/* App launcher: kitty's navy background with the waybar's gold */
+/* App launcher. Colours come from the desktop theme (~/.config/themes) */
+@import "colors.rasi"
 configuration {
     show-icons: true;
     drun-display-format: "{name}";
     display-drun: "";
 }
 * {
-    navy: #141428a6;
-    gold: #e3cf9f;
-    grey: #d4d4d2;
     font: "JetBrainsMono Nerd Font 13";
     background-color: transparent;
-    text-color: @grey;
+    text-color: @fg;
 }
 window {
     width: 620px;
-    background-color: @navy;
+    background-color: @bg;
     border: 2px;
-    border-color: @gold;
+    border-color: @accent;
     border-radius: 14px;
     padding: 20px;
 }
@@ -25,14 +23,14 @@ inputbar {
     spacing: 12px;
     padding: 12px 16px;
     border-radius: 10px;
-    background-color: #e3cf9f14;
+    background-color: @faint;
     children: [ prompt, entry ];
 }
-prompt { text-color: @gold; vertical-align: 0.5; }
+prompt { text-color: @accent; vertical-align: 0.5; }
 entry {
     placeholder: "Search apps";
-    placeholder-color: #d4d4d266;
-    cursor-color: @gold;
+    placeholder-color: @placeholder;
+    cursor-color: @accent;
     vertical-align: 0.5;
 }
 listview { columns: 1; lines: 8; spacing: 4px; fixed-height: false; scrollbar: false; }
@@ -42,7 +40,7 @@ element {
     border-radius: 10px;
     cursor: pointer;
 }
-element selected { background-color: #e3cf9f26; }
+element selected { background-color: @soft; }
 element-icon { size: 28px; cursor: inherit; }
-element-text { vertical-align: 0.5; highlight: bold #e3cf9f; cursor: inherit; }
-element-text selected { text-color: @gold; }
+element-text { vertical-align: 0.5; highlight: @match; cursor: inherit; }
+element-text selected { text-color: @accent; }
