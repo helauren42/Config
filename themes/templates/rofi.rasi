@@ -8,4 +8,5 @@
     faint:       {{accent|alpha:faint}};
     soft:        {{accent|alpha:soft}};
     placeholder: {{fg|alpha:dim}};
+    match:       bold {{accent}};
 }
