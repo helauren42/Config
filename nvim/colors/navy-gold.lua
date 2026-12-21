@@ -12,24 +12,24 @@ vim.g.colors_name = "navy-gold"
 local c = {
   bg = "#141428",
   surface = "#1a1a33",
-  overlay = "#45475a",
-  fg = "#cdd6f4",
-  subtle = "#6c7086",
+  overlay = "#2e2e52",
+  fg = "#ede7da",
+  subtle = "#7a7a9e",
   accent = "#e3cf9f",
   accent2 = "#f3e6c4",
-  urgent = "#f38ba8",
-  warning = "#f9e2af",
-  success = "#a6e3a1",
-  info = "#89b4fa",
-  red = "#f38ba8",
-  green = "#a6e3a1",
-  yellow = "#f9e2af",
-  blue = "#89b4fa",
-  magenta = "#f5c2e7",
-  cyan = "#94e2d5",
-  bright_red = "#f38ba8",
-  bright_yellow = "#f9e2af",
-  bright_blue = "#89b4fa",
+  urgent = "#e8838a",
+  warning = "#e8a87c",
+  success = "#a8c49a",
+  info = "#8cc4c4",
+  red = "#e8838a",
+  green = "#a8c49a",
+  yellow = "#e8a87c",
+  blue = "#d9b36c",
+  magenta = "#c3a0d8",
+  cyan = "#8cc4c4",
+  bright_red = "#f09ca2",
+  bright_yellow = "#f0bc96",
+  bright_blue = "#e8c98a",
 }
 
 -- Mix colour a into b: t = 1 gives a, t = 0 gives b
@@ -249,10 +249,10 @@ end
 
 -- :terminal uses the same 16 colours as kitty
 for i, color in ipairs({
-  "#45475a", "#f38ba8", "#a6e3a1", "#f9e2af",
-  "#89b4fa", "#f5c2e7", "#94e2d5", "#bac2de",
-  "#585b70", "#f38ba8", "#a6e3a1", "#f9e2af",
-  "#89b4fa", "#f5c2e7", "#94e2d5", "#a6adc8",
+  "#2e2e52", "#e8838a", "#a8c49a", "#e8a87c",
+  "#d9b36c", "#c3a0d8", "#8cc4c4", "#ede7da",
+  "#5c5c80", "#f09ca2", "#bcd4ad", "#f0bc96",
+  "#e8c98a", "#d4b8e4", "#a6d4d4", "#f7f2e8",
 }) do
   vim.g["terminal_color_" .. (i - 1)] = color
 end
