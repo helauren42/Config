@@ -416,6 +416,18 @@ layer-rule {
     }
 }
 
+// Blur behind mako notifications, colours boosted like rofi
+layer-rule {
+    match namespace="^notifications$"
+    geometry-corner-radius 10 // same as border-radius in mako/config
+    background-effect {
+        blur true
+        xray false
+        noise 0.05
+        saturation 2.0
+    }
+}
+
 blur {
     passes 2        // more = stronger blur
     offset 2.0      // higher = wider blur
