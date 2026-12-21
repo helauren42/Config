@@ -416,6 +416,18 @@ layer-rule {
     }
 }
 
+// Blur behind the waybar Wi-Fi menu (fuzzel), colours boosted like rofi
+layer-rule {
+    match namespace="^wifi-menu$"
+    geometry-corner-radius 14 // same as radius in fuzzel/wifi.ini
+    background-effect {
+        blur true
+        xray false
+        noise 0.05
+        saturation 1.8
+    }
+}
+
 // Blur behind mako notifications, colours boosted like rofi
 layer-rule {
     match namespace="^notifications$"

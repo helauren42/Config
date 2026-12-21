@@ -67,7 +67,7 @@
         "format-ethernet": "󰢾",
         "format-linked": "󰢿",
         "format-disconnected": "󰞃",
-        "format-alt": "{ifname}  {ipaddr}",
+        "on-click": "~/.config/waybar/scripts/wifi-menu.py",
         "tooltip-format": "{ifname}  {ipaddr}",
         "tooltip-format-wifi": "{essid}  {signalStrength}%",
         "tooltip-format-disconnected": "No connection",
