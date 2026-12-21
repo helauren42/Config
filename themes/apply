@@ -43,6 +43,7 @@ TARGETS = {
     "clipse.json": CONFIG / "clipse/custom_theme.json",
     "nvim.lua": CONFIG / "nvim/lua/config/palette.lua",
     "colors.sh": THEMES / "colors.sh",
+    "p10k.zsh": THEMES / "p10k.zsh",
 }
 
 TOKEN = re.compile(r"\{\{\s*([\w]+)\s*(?:\|\s*(\w+)\s*(?::\s*([\w.]+))?)?\s*\}\}")
