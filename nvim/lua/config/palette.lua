@@ -3,7 +3,7 @@
 -- Used by lua/plugins/colorscheme.lua.
 return {
   theme = "paper",
-  colorscheme = "tokyonight-day",
+  colorscheme = "paper",
   bg = "#eedac2",
   surface = "#e5ccb0",
   overlay = "#d3b597",

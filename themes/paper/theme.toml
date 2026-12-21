@@ -4,8 +4,11 @@
 # Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
 wallpaper = "~/Pictures/wallpapers/anime/light/cherry-blossom.png"
 
-# Installed nvim colorscheme (see nvim/lua/plugins/colorscheme.lua)
-nvim_colorscheme = "tokyonight-day"
+# Light or dark (nvim's background)
+mode = "light"
+
+# nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one
+nvim_colorscheme = "paper"
 
 # Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
 # draw with the terminal colours above, so they follow the theme)

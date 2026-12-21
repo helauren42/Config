@@ -29,6 +29,7 @@ CONFIG = Path.home() / ".config"
 THEMES = CONFIG / "themes"
 TEMPLATES = THEMES / "templates"
 CURRENT = THEMES / "current"
+NVIM_COLORS = CONFIG / "nvim/colors"  # one generated colorscheme per theme
 
 # template file -> generated file
 TARGETS = {
@@ -45,6 +46,10 @@ TARGETS = {
 }
 
 TOKEN = re.compile(r"\{\{\s*([\w]+)\s*(?:\|\s*(\w+)\s*(?::\s*([\w.]+))?)?\s*\}\}")
+
+
+def theme_names():
+    return sorted(d.name for d in THEMES.iterdir() if (d / "theme.toml").is_file())
 
 
 def load(name):
@@ -155,9 +160,7 @@ def reload(theme):
 def main():
     args = sys.argv[1:]
     if args and args[0] in ("-l", "--list"):
-        for d in sorted(THEMES.iterdir()):
-            if (d / "theme.toml").is_file():
-                print(d.name)
+        print("\n".join(theme_names()))
         return
     if args:
         name = args[0]
@@ -172,6 +175,11 @@ def main():
     for tpl, target in TARGETS.items():
         src = TEMPLATES / tpl
         out[target] = render(src.read_text(), name, theme, colors, src)
+    # One nvim colorscheme per theme, so :colorscheme NAME works for any of them
+    src = TEMPLATES / "nvim-colors.lua"
+    for other in theme_names():
+        t, c = (theme, colors) if other == name else load(other)
+        out[NVIM_COLORS / f"{other}.lua"] = render(src.read_text(), other, t, c, src)
     for target, text in out.items():
         target.parent.mkdir(parents=True, exist_ok=True)
         tmp = target.with_name(target.name + ".tmp")

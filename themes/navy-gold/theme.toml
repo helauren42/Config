@@ -2,8 +2,11 @@
 # Every colour used by the desktop comes from here. Apply with:
 #   ~/.config/themes/apply navy-gold
 
-# Installed nvim colorscheme (see nvim/lua/plugins/colorscheme.lua)
-nvim_colorscheme = "tokyonight"
+# Light or dark (nvim's background)
+mode = "dark"
+
+# nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one
+nvim_colorscheme = "navy-gold"
 
 # Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
 wallpaper = "~/Pictures/wallpapers/anime/sushi.jpg"

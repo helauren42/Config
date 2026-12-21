@@ -3,7 +3,10 @@
 
 wallpaper = "~/Pictures/wallpapers/minimalistic/great-wave-of-kanagawa-gruvbox.png"
 
-# Installed nvim colorscheme (see nvim/lua/plugins/colorscheme.lua)
+# Light or dark (nvim's background)
+mode = "dark"
+
+# nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one
 nvim_colorscheme = "gruvbox"
 
 # Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
