@@ -16,6 +16,7 @@ max-icon-size=40
 anchor=top-right
 layer=overlay
 default-timeout=10000
+on-button-left=exec ~/.config/mako/focus.py "$id"
 max-visible=5
 
 [urgency=low]
