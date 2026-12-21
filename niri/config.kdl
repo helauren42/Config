@@ -40,8 +40,8 @@ input {
         // dwtp
         // drag false
         // drag-lock
-        natural-scroll
-        // accel-speed 0.2
+        // natural-scroll
+        accel-speed 0.25
         // accel-profile "flat"
         // scroll-method "two-finger"
         // disabled-on-external-mouse
@@ -350,6 +350,7 @@ window-rule {
 // Open the clipse clipboard manager (kitty with a custom app-id) as floating.
 window-rule {
     match app-id="^clipse$"
+    match app-id="^yazi$"
     open-floating true
     default-column-width { fixed 700; }
     default-window-height { fixed 600; }
@@ -439,6 +440,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Mod+Y hotkey-overlay-title="Run yazi" { spawn "kitty" "--class" "yazi" "-e" "yazi"; }
     Super+D hotkey-overlay-title="Run an Application: rofi" { spawn "rofi" "-show" "drun" "-theme" "/home/henri/.config/rofi/launcher.rasi"; }
     Super+B hotkey-overlay-title="Run firefox" { spawn "firefox"; }
     Super+C hotkey-overlay-title="Run clipse" { spawn "kitty" "--class" "clipse" "-e" "clipse"; }
