@@ -470,6 +470,7 @@ binds {
     Super+C hotkey-overlay-title="Run clipse" { spawn "kitty" "--class" "clipse" "-e" "clipse"; }
     Super+W hotkey-overlay-title="Choose a Wallpaper" { spawn "/home/henri/.local/bin/wallpaper"; }
     Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "/home/henri/.config/niri/scripts/lock"; }
+    Super+P hotkey-overlay-title="Power menu: wlogout" { spawn "wlogout"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

@@ -1,8 +1,8 @@
 # Desktop themes
 
 Each theme is one file, `themes/<name>/theme.toml`. It sets every colour
-on the desktop (terminal, bar, launcher, notifications, lock screen, editor,
-prompt), plus the wallpaper, the nvim colorscheme and Claude Code's theme.
+on the desktop (terminal, bar, launcher, notifications, lock screen, power
+menu, editor, prompt), plus the wallpaper, the nvim colorscheme and Claude Code's theme.
 
 Themes: `navy-gold`, `paper` (light), `gruvbox`.
 
@@ -25,6 +25,7 @@ can be reloaded:
 | mako | `mako/config` | live |
 | rofi (launcher, wallpaper picker) | `rofi/colors.rasi` | next open |
 | fuzzel (Wi-Fi menu) | `fuzzel/colors.ini` | next open |
+| wlogout (power menu) | `wlogout/colors.css` | next open |
 | clipse | `clipse/custom_theme.json` | next open |
 | yazi | `yazi/theme.toml` | next start |
 | nvim | `nvim/colors/<theme>.lua`, `nvim/lua/config/palette.lua` | live, in every open nvim |

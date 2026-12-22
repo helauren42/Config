@@ -1,0 +1,52 @@
+/* Colours come from the desktop theme (~/.config/themes) */
+@import "colors.css";
+
+* {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 16px;
+}
+
+window {
+  background-color: @backdrop;
+}
+
+button {
+  margin: 8px;
+  border: 1px solid @line;
+  border-radius: 14px;
+  background-color: @panel;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 25%;
+  color: @text;
+  outline-style: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:focus,
+button:hover {
+  border-color: @primary;
+  color: @primary;
+}
+
+button:active {
+  background-color: @line;
+}
+
+#shutdown:focus,
+#shutdown:hover {
+  border-color: @error;
+  color: @error;
+}
+
+/* -gtk-recolor draws the icon in the button's text colour. It only works on files
+   named *-symbolic.svg, hence the symlinks to wlogout's own icons. */
+#lock { background-image: -gtk-recolor(url("icons/lock-symbolic.svg")); }
+#logout { background-image: -gtk-recolor(url("icons/logout-symbolic.svg")); }
+#suspend { background-image: -gtk-recolor(url("icons/suspend-symbolic.svg")); }
+#hibernate { background-image: -gtk-recolor(url("icons/hibernate-symbolic.svg")); }
+#shutdown { background-image: -gtk-recolor(url("icons/shutdown-symbolic.svg")); }
+#reboot { background-image: -gtk-recolor(url("icons/reboot-symbolic.svg")); }

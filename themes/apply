@@ -37,6 +37,7 @@ TARGETS = {
     "waybar.css": CONFIG / "waybar/colors.css",
     "niri.kdl": CONFIG / "niri/colors.kdl",
     "rofi.rasi": CONFIG / "rofi/colors.rasi",
+    "wlogout.css": CONFIG / "wlogout/colors.css",
     "fuzzel.ini": CONFIG / "fuzzel/colors.ini",
     "yazi.toml": CONFIG / "yazi/theme.toml",
     "mako": CONFIG / "mako/config",
