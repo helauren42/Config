@@ -1,4 +1,4 @@
-# Navy & gold: kitty's navy background, gold accents, warm grey text.
+# Navy & gold: navy background, gold accents, gold-tinted off-white text.
 # Every colour used by the desktop comes from here. Apply with:
 #   ~/.config/themes/apply navy-gold
 
@@ -13,41 +13,42 @@ wallpaper = "~/Pictures/wallpapers/anime/sushi.jpg"
 
 # Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
 # draw with the terminal colours above, so they follow the theme)
-claude_theme = "dark"
+claude_theme = "dark-ansi"
 
 [colors]
 bg        = "#141428"  # navy: terminal, bar, launcher, notifications
 surface   = "#1a1a33"  # raised panels: tooltips, menus, wallpaper picker, lock
-overlay   = "#45475a"  # selection, lines, muted borders
-fg        = "#d4d4d2"  # warm grey text
-subtle    = "#6c7086"  # inactive text and tabs
+overlay   = "#2e2e52"  # navy-grey: selection, lines, muted borders
+fg        = "#ede7da"  # off-white with a hint of gold
+subtle    = "#7a7a9e"  # muted lavender-grey: comments, inactive text
 accent    = "#e3cf9f"  # gold: borders, active items, highlights
 accent2   = "#f3e6c4"  # paler gold: hover
-urgent    = "#f38ba8"  # errors, critical, urgent workspace
-warning   = "#f9e2af"
-success   = "#a6e3a1"
-info      = "#89b4fa"
-term_fg   = "#cdd6f4"  # terminal text (slightly cooler than fg)
+urgent    = "#e8838a"  # soft coral: errors, critical, urgent workspace
+warning   = "#e8a87c"
+success   = "#a8c49a"
+info      = "#8cc4c4"
+term_fg   = "#ede7da"  # terminal text, same as the bar
 shadow    = "#000000"  # behind bar text and workspace dots
 
-# The 16 terminal colours (Catppuccin Mocha)
+# The 16 terminal colours: soft jewel tones that sit on the navy next to the gold
+# (4/12 old gold: folders, functions, the prompt's directory; 3/11 peach)
 [terminal]
-color0  = "#45475a"
-color8  = "#585b70"
-color1  = "#f38ba8"
-color9  = "#f38ba8"
-color2  = "#a6e3a1"
-color10 = "#a6e3a1"
-color3  = "#f9e2af"
-color11 = "#f9e2af"
-color4  = "#89b4fa"
-color12 = "#89b4fa"
-color5  = "#f5c2e7"
-color13 = "#f5c2e7"
-color6  = "#94e2d5"
-color14 = "#94e2d5"
-color7  = "#bac2de"
-color15 = "#a6adc8"
+color0  = "#2e2e52"
+color8  = "#5c5c80"
+color1  = "#e8838a"
+color9  = "#f09ca2"
+color2  = "#a8c49a"
+color10 = "#bcd4ad"
+color3  = "#e8a87c"
+color11 = "#f0bc96"
+color4  = "#d9b36c"
+color12 = "#e8c98a"
+color5  = "#c3a0d8"
+color13 = "#d4b8e4"
+color6  = "#8cc4c4"
+color14 = "#a6d4d4"
+color7  = "#ede7da"
+color15 = "#f7f2e8"
 
 # Opacities, used as {{colour|alpha:name}} in the templates
 [alpha]
