@@ -4,7 +4,7 @@
 # Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
 wallpaper = "~/Pictures/wallpapers/anime/light/cherry-blossom.png"
 
-# Light or dark (nvim's background)
+# Light or dark (desktop colour scheme and nvim's background)
 mode = "light"
 
 # nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one

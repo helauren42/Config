@@ -3,7 +3,7 @@
 
 wallpaper = "~/Pictures/wallpapers/minimalistic/great-wave-of-kanagawa-gruvbox.png"
 
-# Light or dark (nvim's background)
+# Light or dark (desktop colour scheme and nvim's background)
 mode = "dark"
 
 # nvim colorscheme: the theme's own (generated in nvim/colors), or any installed one

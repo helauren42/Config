@@ -35,6 +35,7 @@ can be reloaded:
 | Claude Code | `theme` in `~/.claude/settings.json` | next start, or `/config` |
 | Chromium, Chrome | `themes/browser-policy.json` | live |
 | Firefox | `themes/firefox/userChrome.css`, `userContent.css` | next start |
+| light/dark preference (GTK apps, websites) | `color-scheme` in gsettings | live |
 | wallpaper | via `~/.local/bin/wallpaper` | live |
 
 `mako/config` is generated whole, so change its non-colour settings in
@@ -80,7 +81,7 @@ cp -r ~/.config/themes/navy-gold ~/.config/themes/mytheme
 A theme has:
 
 - **Top-level settings**
-  - `mode`: `"light"` or `"dark"` (nvim's background).
+  - `mode`: `"light"` or `"dark"` (the desktop's `color-scheme` and nvim's background).
   - `nvim_colorscheme`: the theme's own name, to use the colorscheme `apply`
     generates for it, or any installed one (e.g. `"tokyonight"`).
   - `wallpaper` (optional): an image path, `~` allowed.

@@ -63,6 +63,8 @@ def load(name):
         sys.exit(f"no theme '{name}' ({path})")
     with path.open("rb") as f:
         theme = tomllib.load(f)
+    if theme.get("mode") not in ("light", "dark"):
+        sys.exit(f'{path}: mode must be "light" or "dark"')
     colors = {**theme.get("terminal", {}), **theme.get("colors", {})}
     for key, value in colors.items():
         if not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
@@ -161,6 +163,9 @@ def reload_chromium():
 def reload(theme):
     if theme.get("claude_theme"):
         set_claude_theme(theme["claude_theme"])
+    # GTK apps, and browsers and websites that follow the desktop's light/dark setting
+    run("gsettings", "set", "org.gnome.desktop.interface", "color-scheme",
+        f"prefer-{theme['mode']}")
     reload_nvim()
     reload_chromium()
     run("pkill", "-USR1", "-x", "kitty")     # kitty re-reads kitty.conf
