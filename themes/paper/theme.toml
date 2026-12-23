@@ -2,7 +2,7 @@
 #   ~/.config/themes/apply paper
 
 # Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
-wallpaper = "~/Pictures/wallpapers/anime/light/cherry-blossom.png"
+wallpaper = "/home/henri/Pictures/wallpapers/wallpapers/paper/books.png"
 
 # Light or dark (desktop colour scheme and nvim's background)
 mode = "light"

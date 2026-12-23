@@ -9,7 +9,7 @@ mode = "dark"
 nvim_colorscheme = "navy-gold"
 
 # Image to set with ~/.local/bin/wallpaper (optional, ~ is expanded)
-wallpaper = "~/Pictures/wallpapers/anime/sushi.jpg"
+wallpaper = "/home/henri/Pictures/wallpapers/wallpapers/navy-gold/sea-gate.png"
 
 # Claude Code theme: dark, light, dark-ansi or light-ansi (the -ansi ones
 # draw with the terminal colours above, so they follow the theme)
