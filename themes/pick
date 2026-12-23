@@ -1,0 +1,16 @@
+#!/bin/sh
+# Choose a desktop theme with rofi and apply it. Each row's icon is the theme's wallpaper.
+themes="$HOME/.config/themes"
+current=$(cat "$themes/current" 2>/dev/null)
+
+name=$(
+    "$themes/apply" --list | while read -r t; do
+        img=$(sed -n 's/^wallpaper *= *"\([^"]*\)".*/\1/p' "$themes/$t/theme.toml" | sed "s|^~|$HOME|")
+        printf '%s\0icon\037%s\n' "$t" "$img"
+    done | rofi -dmenu -i -no-custom -p Theme -select "$current" \
+        -theme "$HOME/.config/rofi/launcher.rasi" \
+        -theme-str 'entry { placeholder: "Search themes"; } element-icon { size: 64px; }'
+) || exit 0
+
+err=$("$themes/apply" "$name" 2>&1 >/dev/null) && [ -z "$err" ] ||
+    notify-send "Theme: $name" "${err:-apply failed}"
