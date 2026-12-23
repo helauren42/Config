@@ -469,6 +469,7 @@ binds {
     Super+B hotkey-overlay-title="Run firefox" { spawn "firefox"; }
     Super+C hotkey-overlay-title="Run clipse" { spawn "kitty" "--class" "clipse" "-e" "clipse"; }
     Super+W hotkey-overlay-title="Choose a Wallpaper" { spawn "/home/henri/.local/bin/wallpaper"; }
+    Super+T hotkey-overlay-title="Choose a Theme" { spawn "/home/henri/.config/themes/pick"; }
     Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "/home/henri/.config/niri/scripts/lock"; }
     Super+P hotkey-overlay-title="Power menu: wlogout" { spawn "wlogout"; }
 

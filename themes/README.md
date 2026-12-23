@@ -12,6 +12,7 @@ Themes: `navy-gold`, `paper` (light), `gruvbox`.
 ~/.config/themes/apply paper   # switch to a theme
 ~/.config/themes/apply         # re-apply the current one (after editing it)
 ~/.config/themes/apply --list  # list the themes
+~/.config/themes/pick          # choose one with rofi (Super+T)
 ```
 
 `apply` writes each app's colour file from `templates/`, then reloads what
