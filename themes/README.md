@@ -33,6 +33,8 @@ can be reloaded:
 | lock screen | `themes/colors.sh` | next lock |
 | powerlevel10k | `themes/p10k.zsh` | new shells (`exec zsh` in an open one) |
 | Claude Code | `theme` in `~/.claude/settings.json` | next start, or `/config` |
+| Chromium, Chrome | `themes/browser-policy.json` | live |
+| Firefox | `themes/firefox/userChrome.css`, `userContent.css` | next start |
 | wallpaper | via `~/.local/bin/wallpaper` | live |
 
 `mako/config` is generated whole, so change its non-colour settings in
@@ -54,6 +56,17 @@ source **after** `~/.p10k.zsh`:
 `~/.zshrc` isn't in this repo, so add that line by hand on a new machine.
 Anything else the shell needs from the theme goes in `shell.sh`, so
 `~/.zshrc` keeps this single line.
+
+## Browser setup (needed once per machine)
+
+```sh
+~/.config/themes/setup-browsers FIREFOX_PROFILE_DIR
+```
+
+The profile folder is in `about:support`, under "Profile Directory". The
+script links the generated files into that profile and into the policy
+folders of Chromium and Chrome in `/etc` (with sudo). Both then say they are
+"managed by your organization", because the colour is set by a policy.
 
 ## Making a theme
 

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Link the browsers to the theme's files. Run once per machine:
+#   setup-browsers FIREFOX_PROFILE_DIR   (about:support, "Profile Directory")
+set -e
+themes="$HOME/.config/themes"
+profile=$1
+[ -d "$profile" ] || { echo "usage: setup-browsers FIREFOX_PROFILE_DIR" >&2; exit 1; }
+
+for f in userChrome.css userContent.css; do
+    if [ -e "$profile/chrome/$f" ] && [ ! -L "$profile/chrome/$f" ]; then
+        echo "$profile/chrome/$f already exists, move it away first" >&2
+        exit 1
+    fi
+done
+
+"$themes/apply"
+
+mkdir -p "$profile/chrome"
+ln -sfn "$themes/firefox/userChrome.css" "$themes/firefox/userContent.css" "$profile/chrome/"
+pref='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);'
+grep -qsF "$pref" "$profile/user.js" || printf '\n%s\n' "$pref" >> "$profile/user.js"
+
+for dir in /etc/chromium/policies/managed /etc/opt/chrome/policies/managed; do
+    sudo mkdir -p "$dir"
+    sudo ln -sfn "$themes/browser-policy.json" "$dir/desktop-theme.json"
+done
+echo "done, restart the browsers"
